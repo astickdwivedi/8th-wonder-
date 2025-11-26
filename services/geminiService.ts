@@ -1,7 +1,15 @@
 import { GoogleGenAI, GenerateContentResponse } from "@google/genai";
 import { ChatMessage } from '../types';
 
-const apiKey = process.env.API_KEY || '';
+// Safely retrieve API key to prevent runtime errors in browsers where 'process' is undefined
+const getApiKey = () => {
+  if (typeof process !== 'undefined' && process.env) {
+    return process.env.API_KEY;
+  }
+  return '';
+};
+
+const apiKey = getApiKey();
 const ai = new GoogleGenAI({ apiKey });
 
 export const generateTempleResponse = async (
